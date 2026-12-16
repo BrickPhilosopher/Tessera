@@ -93,13 +93,13 @@ This catalog documents **32 distinct, non-overlapping applications** across 7 te
   - *Scale 3:* Domain clusters arranged spatially across the mosaic, bundled into a single `~16–17 KB` static PNG containing standard `tEXt` metadata, zlib-compressed `zTXt` (`tessera:legend`), and a SHA-256 integrity digest (`scripts/tessera_pack.py`).
 - **Grounded Benefit & Honest Scope:** Measured on two public packs (`results/knowledge_packs_benchmark.json`, `n=15` total questions): `owasp-cwe-top50-pack.png` (`17.09 KB`, `6,792` cold prompt tokens [~97% extracted `zTXt` legend + ~154 vtok], `10/10` multi-hop accuracy, `5.61s` cold prefill, `302.4 ms` warm prefill, `1.39s` warm avg inference) and `k8s-linux-architecture-pack.png` (`16.25 KB`, `5,722` cold prompt tokens, `5/5`, `4.71s` cold prefill, `333.8 ms` warm prefill, `1.53s` warm avg inference)—combined `15/15` (`100.0%`) in `1.44s` warm avg (`99.4%` KV hit) without an external RAG server or vector DB. Note: this is a portable PNG+legend container (NOT a 154-token image-only store), and a legend-only (no-image) ablation has not yet been run.
 
-### 5. Compressed Visual Inter-Agent Message Buses & Deterministic Checkpoints `[Architecture Extension]`
+### 5. Compressed Visual Inter-Agent Message Buses & Deterministic Checkpoints `[Benchmarked]`
 - **Bottleneck Today:** Multi-agent orchestrators exchanging long JSON transcripts, tool traces, and scratchpads suffer quadratic context bloat, runaway token costs, and lossy handoffs as intermediate agents summarize away critical constraints.
 - **Tessera Encoding:**
   - *Scale 1:* Task IDs, artifact states, resource locks, and assigned worker lanes.
   - *Scale 2:* Handoff states (blocked, racing, verified, escalated) with `K` (hard blocker/failure), `G` (dependency chain), `S` (in-progress watch), `W` (verified complete).
   - *Scale 3:* Global swarm execution graph showing bottleneck lanes or completed phases.
-- **Grounded Benefit:** Bounds every inter-agent state handoff to a fixed `64`–`154` vision-token budget (`~2 KB` PNG), creates content-addressed, diffable checkpoints for deterministic replay, and isolates downstream agents from verbose upstream noise.
+- **Grounded Benefit:** Measured in `results/pyramid_128x128_and_bus_benchmark.json`: short pings (`<=80` tok) remain compact text (`0` encode overhead), while heavy structured handoffs (`>150` tok) compile into `~11–15 KB` `8x8` PNGs (`11,338 B` / `14,887 B`, `154` vtok, `24.14x` at `3,717` raw tok up to `114.36x` at `17,612` raw tok) with `100.0%` lossless round-trip, `100.0%` live `K`-tile critical recall (`2.56s`), and `0` raw opcode leaks at the human boundary.
 
 ---
 
@@ -206,14 +206,14 @@ This catalog documents **32 distinct, non-overlapping applications** across 7 te
   - *Scale 3:* Spatial viewport mapping inside a `256x256` (`66` vtok, `1.97 KB` avg PNG) grid.
 - **Grounded Benefit:** Measured across 12 real desktop applications (`results/ax_computer_use_benchmark.json`): `136.3x` vision-only compression (`8,996 -> 66` vtok; up to `191.08x` on complex IDEs like Xcode), `21.57x` total prompt compression (`8,996 -> 418` tokens), `100.0%` pixel tile exact, `100.0%` tile-indexed click hit, `100.0%` gaze cone recovery, `100.0%` rule pointer recovery, and `100.0%` sensitive-element (`K` gutter) guardrail recall.
 
-### 18. CI/CD Diff & Monorepo Call-Graph Impact Maps (`128x128` 2-Level Zoom Pyramids) `[Architecture Extension]`
+### 18. CI/CD Diff & Monorepo Call-Graph Impact Maps (`128x128` 2-Level Zoom Pyramids) `[Benchmarked]`
 - **Bottleneck Today:** Large pull requests in `10,000+`-function monorepos alter shared interfaces whose downstream effects span dozens of services; raw git diffs truncate distant callers and burn review tokens on formatting churn.
 - **Tessera Encoding:**
-  - *2-Level Pyramid:* Level 1 (`8x8` or `16x16`) maps service/package blast radius; Level 2 zooms into flagged quadrants (`16x16` or `32x32` multi-frame) at function granularity.
+  - *2-Level Pyramid:* Level 1 (`8x8` overview, `154` vtok) maps up to 64 subsystems; Level 2 selectively drills into ONLY VLM-flagged hot subsystems.
   - *Scale 1:* Caller/callee signatures, data schemas, and test targets.
   - *Scale 2:* Breaking contract change (`X`), concurrency race (`P`), taint/nullability flow (`F`), and boundary violation (`N`) with `K` (untested breaking caller), `G` (transitive downstream impact), `S` (indirect watch), `W` (covered by passing tests).
   - *Scale 3:* Repository-wide regression pattern (shared library blast vs isolated feature).
-- **Grounded Benefit:** Builds directly on verified `64.52x` AST compilation and `32x32` multi-frame compression (`56,320 -> 3,080` tokens, `18.3x`, `7.85s` wall — `results/stack_1to5_benchmarks.json`), directing human and AI reviewers straight to the highest-risk unguarded call sites.
+- **Grounded Benefit:** Measured live across 3 real monorepos (`33,289` functions, `7.43M` raw code tokens, `results/pyramid_128x128_and_bus_benchmark.json`): `1,563x`–`16,202x` vision-only lossy triage ratio (`308`–`616` vtok excluding ~750 text prompt tokens/turn; `100%` L1 rec/prec with `n=6,4,1`, `83%–100%` L2 recall in `3.92s–8.06s`, `24x–124x` fewer frames than flat `8x8` tiling), complementing the `32x32` multi-frame run (`56,320 -> 3,080` total tokens = `2,464` vtok across `16` frames + `616` prompt/framing tokens, `18.3x`, `7.85s` in `results/stack_1to5_benchmarks.json`).
 
 ### 19. Database Schema, Data-Lineage & Distributed Microservice Trace Compression `[Architecture Extension]`
 - **Bottleneck Today:** Production incident triage and migration planning require correlating hundreds of SQL tables, ETL jobs, message queues, and nested OpenTelemetry spans—megabytes of JSON/DDL that overflow context windows and obscure root-cause fan-out.
