@@ -1,6 +1,6 @@
 # Tessera Compression — 5-Scale Multi-Axis Architecture Specification
 
-> **Scientific Honesty Boundary:** Scales **1, 2, 3, and Hierarchical Multi-Frame Zoom Pyramids** are **empirically verified on silicon in v1.0** (reproducible scripts and checkpoints included in this repository). Scales **4 and 5** are published here as the **formal architectural specification and v2.0 research roadmap** to establish the complete theoretical taxonomy cleanly from day one.
+> **Scientific Honesty Boundary:** Scales **1, 2, 3, and Hierarchical Multi-Frame Zoom Pyramids** are **empirically tested on silicon in v1.0** (reproducible `SmolVLM-256M` scripts included in this repository). Throughout all benchmarks, **Measured End-to-End Compression vs. Verbose English** (pure autoregressive `model.generate` with zero auxiliary heads: `13.48x` proven on `4x4` `SmolVLM-256M` [`3.42x` vs wire; ~192 bits], `73.0x` vision-only `8x8` risk-tag readout on `748B MoE VLM`, and `1,563x`–`16,202x` vision-only lossy triage on 2-level zoom pyramids excluding ~750 text prompt tokens/turn) is reported separately from **Stage-1 Encoder Capacity Probes** (`54.08x` v0.4 `8x8` / `93.13x` v0.5 `K=16` 3-scale vs English; `135M` Stage-2 E2E on `8x8` 3-scale reaches `45%–50%` Scale-3 macro and `0.0%` full-tile exact) and **Nominal Symbolic Codebook Capacity** (`367.9x` at `K=64`×48-op, `987.9x` at `K=256`×16-op, `1,043.1x` at `K=256`×48-op). Scales **4 and 5** are published here as the **formal architectural specification and v2.0 research roadmap** to establish the complete theoretical taxonomy cleanly from day one.
 
 ---
 
@@ -20,7 +20,7 @@ Standard 1D language models read sequences along a single discrete axis (token I
 
 ## Why Separating Perception From Meaning Matters (Adaptive Dictionaries)
 
-Across all five scales, the vision encoder only needs to perceive **abstract structural IDs** (`Gutter`, `Shape`, `Color_A`, `Color_B`, `Macro_ID`, `Void_Mask`, `Z_Index`). Domain meaning is bound dynamically at inference time via a compact versioned legend (or pre-warmed immutable CoW KV trunk), allowing a single trained vision stem to decode unseen domains—cybersecurity, legal, finance, robotics, genomics, game world-states—with **zero gradient updates** (`100.0%` across 4 domains proven in `v1.0`).
+Across all five scales, the vision encoder only needs to perceive **abstract structural IDs** (`Gutter`, `Shape`, `Color_A`, `Color_B`, `Macro_ID`, `Void_Mask`, `Z_Index`). Domain meaning is bound dynamically at inference time via a compact versioned legend (or pre-warmed immutable CoW KV trunk), allowing a single visual stem to parse unseen domains—cybersecurity, legal, finance, robotics, genomics, game world-states—with **zero gradient updates** (`100.0%` frozen visual primitive readout and `56.3%` mean [`37.5%` SEC, `75.0%` FINANCE, `68.8%` LEGAL, `43.8%` ROBOTICS] live end-to-end cross-domain decode across 4 domains in `results/stack_1to5_benchmarks.json`).
 
 ---
 
