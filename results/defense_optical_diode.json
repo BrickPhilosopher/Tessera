@@ -1,0 +1,162 @@
+{
+  "benchmark": "tessera_airgap_optical_diode",
+  "canvases_per_regime": 20,
+  "tiles_per_regime": 320,
+  "frame_px": 592,
+  "canvas_px": 512,
+  "regimes": {
+    "clean": {
+      "label": "Clean Baseline (0 deg, lossless)",
+      "tiles_evaluated": 320,
+      "fiducial_lock_pct": 100.0,
+      "raw_unrectified": {
+        "tile_exact_pct": 100.0,
+        "op16_pct": 100.0,
+        "gutter_pct": 100.0,
+        "color_ab_pct": 100.0
+      },
+      "rectified_calibrated": {
+        "tile_exact_pct": 100.0,
+        "op16_pct": 100.0,
+        "gutter_pct": 100.0,
+        "color_ab_pct": 100.0
+      }
+    },
+    "skew_4deg": {
+      "label": "Perspective Skew (+/-4 deg)",
+      "tiles_evaluated": 320,
+      "fiducial_lock_pct": 100.0,
+      "raw_unrectified": {
+        "tile_exact_pct": 9.38,
+        "op16_pct": 30.94,
+        "gutter_pct": 50.31,
+        "color_ab_pct": 12.5
+      },
+      "rectified_calibrated": {
+        "tile_exact_pct": 100.0,
+        "op16_pct": 100.0,
+        "gutter_pct": 100.0,
+        "color_ab_pct": 100.0
+      }
+    },
+    "skew_8deg": {
+      "label": "Extreme Skew (+/-8 deg)",
+      "tiles_evaluated": 320,
+      "fiducial_lock_pct": 100.0,
+      "raw_unrectified": {
+        "tile_exact_pct": 0.31,
+        "op16_pct": 13.75,
+        "gutter_pct": 40.62,
+        "color_ab_pct": 1.88
+      },
+      "rectified_calibrated": {
+        "tile_exact_pct": 100.0,
+        "op16_pct": 100.0,
+        "gutter_pct": 100.0,
+        "color_ab_pct": 100.0
+      }
+    },
+    "glare_plus25": {
+      "label": "Bright Glare (+25% exp + hotspot)",
+      "tiles_evaluated": 320,
+      "fiducial_lock_pct": 100.0,
+      "raw_unrectified": {
+        "tile_exact_pct": 67.5,
+        "op16_pct": 98.75,
+        "gutter_pct": 98.75,
+        "color_ab_pct": 68.12
+      },
+      "rectified_calibrated": {
+        "tile_exact_pct": 78.12,
+        "op16_pct": 95.62,
+        "gutter_pct": 95.62,
+        "color_ab_pct": 80.31
+      }
+    },
+    "dark_minus25": {
+      "label": "Low-Light (-25% exp, -20% ctr)",
+      "tiles_evaluated": 320,
+      "fiducial_lock_pct": 100.0,
+      "raw_unrectified": {
+        "tile_exact_pct": 22.81,
+        "op16_pct": 73.75,
+        "gutter_pct": 73.75,
+        "color_ab_pct": 33.75
+      },
+      "rectified_calibrated": {
+        "tile_exact_pct": 100.0,
+        "op16_pct": 100.0,
+        "gutter_pct": 100.0,
+        "color_ab_pct": 100.0
+      }
+    },
+    "noise_blur_moire": {
+      "label": "Sensor Noise (s=12) + Blur + Moire",
+      "tiles_evaluated": 320,
+      "fiducial_lock_pct": 100.0,
+      "raw_unrectified": {
+        "tile_exact_pct": 100.0,
+        "op16_pct": 100.0,
+        "gutter_pct": 100.0,
+        "color_ab_pct": 100.0
+      },
+      "rectified_calibrated": {
+        "tile_exact_pct": 100.0,
+        "op16_pct": 100.0,
+        "gutter_pct": 100.0,
+        "color_ab_pct": 100.0
+      }
+    },
+    "jpeg_q50": {
+      "label": "JPEG Q50 Compression",
+      "tiles_evaluated": 320,
+      "fiducial_lock_pct": 100.0,
+      "raw_unrectified": {
+        "tile_exact_pct": 100.0,
+        "op16_pct": 100.0,
+        "gutter_pct": 100.0,
+        "color_ab_pct": 100.0
+      },
+      "rectified_calibrated": {
+        "tile_exact_pct": 100.0,
+        "op16_pct": 100.0,
+        "gutter_pct": 100.0,
+        "color_ab_pct": 100.0
+      }
+    },
+    "jpeg_q40": {
+      "label": "JPEG Q40 Aggressive Compression",
+      "tiles_evaluated": 320,
+      "fiducial_lock_pct": 100.0,
+      "raw_unrectified": {
+        "tile_exact_pct": 100.0,
+        "op16_pct": 100.0,
+        "gutter_pct": 100.0,
+        "color_ab_pct": 100.0
+      },
+      "rectified_calibrated": {
+        "tile_exact_pct": 100.0,
+        "op16_pct": 100.0,
+        "gutter_pct": 100.0,
+        "color_ab_pct": 100.0
+      }
+    },
+    "combined_scif": {
+      "label": "Combined SCIF Diode (+/-6d+Glare+Noise+Q50)",
+      "tiles_evaluated": 320,
+      "fiducial_lock_pct": 100.0,
+      "raw_unrectified": {
+        "tile_exact_pct": 3.12,
+        "op16_pct": 18.12,
+        "gutter_pct": 46.25,
+        "color_ab_pct": 4.38
+      },
+      "rectified_calibrated": {
+        "tile_exact_pct": 95.62,
+        "op16_pct": 100.0,
+        "gutter_pct": 100.0,
+        "color_ab_pct": 95.62
+      }
+    }
+  }
+}

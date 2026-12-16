@@ -1,0 +1,450 @@
+{
+  "version": "v0.5",
+  "name": "Tessera Scale 1+2+3 Simultaneous Multi-Scale Grammar",
+  "model_id": "HuggingFaceTB/SmolVLM-256M-Instruct",
+  "device": "AMD Radeon 8060S",
+  "timestamp": "2026-12-16T01:54:48-0500",
+  "total_wall_s": 584.1,
+  "stage1_wall_s": 119.2,
+  "stage2_wall_s": 364.8,
+  "invariants": {
+    "n_scale2_shapes": 12,
+    "n_gutters": 4,
+    "operators_per_tile": 48,
+    "min_scale2_m_mask_hamming": 3,
+    "ab_seams": 0,
+    "bijective_collision_free": true,
+    "n_scale3_macros": 10,
+    "min_scale3_hamming_tiles": 10,
+    "clauses_per_vtok_k16": 11520,
+    "clauses_per_vtok_k64": 193536,
+    "clauses_per_vtok_k256": 3133440,
+    "bits_per_vtok_k16": 13.49,
+    "bits_per_vtok_k64": 17.56,
+    "bits_per_vtok_k256": 21.58
+  },
+  "compression_measured": {
+    "vision_tokens_per_canvas": 64,
+    "extra_vision_tokens_vs_v04": 0,
+    "scale123_k16_avg_english_tokens": 5960.6,
+    "scale123_k16_avg_wire_tokens": 555.2,
+    "scale123_k16_vs_english_x": 93.13,
+    "scale123_k16_vs_wire_x": 8.68,
+    "v04_flat_scale12_vs_english_x": 54.07,
+    "measured_english_density_multiplier_over_v04": 1.72,
+    "operator_capacity_multiplier_over_v04": 3.0,
+    "unique_clauses_per_vtok_k16": 11520,
+    "unique_clauses_per_vtok_k64": 193536,
+    "unique_clauses_per_vtok_k256": 3133440,
+    "canvas_state_space_multiplier_over_v04": "3^64 x 10 (3.43e31x) on exact same 64 vision tokens"
+  },
+  "zero_shot_baseline": {
+    "n_canvases": 10,
+    "n_queries": 40,
+    "scale3_macro_pct": 0.0,
+    "scale2_shape12_pct": 0.0,
+    "scale2_gutter4_pct": 0.0,
+    "scale2_op48_pct": 0.0,
+    "scale1_col_a_pct": 0.0,
+    "scale1_col_b_pct": 0.0,
+    "scale1_pair_pct": 0.0,
+    "tile_exact_pct": 0.0,
+    "all3_simultaneous_exact_pct": 0.0,
+    "per_shape12_pct": {
+      "F": 0.0,
+      "P": 0.0,
+      "X": 0.0,
+      "N": 0.0,
+      "T": 0.0,
+      "U": 0.0,
+      "L": 0.0,
+      "J": 0.0,
+      "D": 0.0,
+      "C": 0.0,
+      "Z": 0.0,
+      "S": 0.0
+    },
+    "per_macro10_pct": {
+      "MACRO_X": 0.0,
+      "MACRO_RING": 0.0,
+      "MACRO_ARROW_R": 0.0,
+      "MACRO_HUB_CORE": 0.0,
+      "MACRO_SPLIT_V": 0.0,
+      "MACRO_SPLIT_H": 0.0,
+      "MACRO_LADDER": 0.0,
+      "MACRO_SWARM": 0.0,
+      "MACRO_CROSS": 0.0,
+      "MACRO_DIAMOND": 0.0
+    },
+    "samples": [
+      {
+        "gt": "S3:MACRO_X | R0C7 DG:KEYL>AUTH",
+        "pred": "The scale is 300."
+      },
+      {
+        "gt": "S3:MACRO_X | R6C1 ZK:SIGM>CMDI",
+        "pred": "The scale is 300."
+      },
+      {
+        "gt": "S3:MACRO_X | R2C0 ZW:AUTH>MATH",
+        "pred": "The scale is 300."
+      },
+      {
+        "gt": "S3:MACRO_X | R0C6 DW:OOBW>DESR",
+        "pred": "The scale is 300."
+      },
+      {
+        "gt": "S3:MACRO_RING | R5C7 ZK:AUTH>SQLI",
+        "pred": "100."
+      },
+      {
+        "gt": "S3:MACRO_RING | R3C0 UK:AUTH>MATH",
+        "pred": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,"
+      }
+    ]
+  },
+  "stage1_k16_aux": {
+    "n_canvases": 20,
+    "n_tiles": 1280,
+    "aux_scale3_macro_pct": 100.0,
+    "aux_scale2_shape12_pct": 100.0,
+    "aux_scale2_gutter4_pct": 99.84,
+    "aux_scale2_op48_pct": 99.84,
+    "aux_scale1_col_a_pct": 98.83,
+    "aux_scale1_col_b_pct": 97.73,
+    "aux_tile_exact_pct": 96.41,
+    "aux_all3_simultaneous_pct": 96.41
+  },
+  "stage1_k16_color_foundation": {
+    "n_colors": 20,
+    "proto_clean_pct": 100.0,
+    "proto_jitter6_pct": 100.0,
+    "proto_jpeg50_pct": 100.0
+  },
+  "e2e_unseen_joint_160": {
+    "n_canvases": 20,
+    "n_queries": 160,
+    "scale3_macro_pct": 15.62,
+    "scale2_shape12_pct": 6.25,
+    "scale2_gutter4_pct": 23.12,
+    "scale2_op48_pct": 1.88,
+    "scale1_col_a_pct": 2.5,
+    "scale1_col_b_pct": 10.0,
+    "scale1_pair_pct": 0.0,
+    "tile_exact_pct": 0.0,
+    "all3_simultaneous_exact_pct": 0.0,
+    "per_shape12_pct": {
+      "F": 0.0,
+      "P": 0.0,
+      "X": 0.0,
+      "N": 0.0,
+      "T": 0.0,
+      "U": 0.0,
+      "L": 7.1,
+      "J": 0.0,
+      "D": 0.0,
+      "C": 0.0,
+      "Z": 81.8,
+      "S": 0.0
+    },
+    "per_macro10_pct": {
+      "MACRO_X": 50.0,
+      "MACRO_RING": 50.0,
+      "MACRO_ARROW_R": 6.2,
+      "MACRO_HUB_CORE": 0.0,
+      "MACRO_SPLIT_V": 0.0,
+      "MACRO_SPLIT_H": 50.0,
+      "MACRO_LADDER": 0.0,
+      "MACRO_SWARM": 0.0,
+      "MACRO_CROSS": 0.0,
+      "MACRO_DIAMOND": 0.0
+    },
+    "samples": [
+      {
+        "gt": "S3:MACRO_X | R2C2 UK:KEYL>DESR",
+        "pred": "S3:MACRO_ARROW_R | R2C2 ZS:PATH>AUTH"
+      },
+      {
+        "gt": "S3:MACRO_X | R4C3 FK:SIGM>CMDI",
+        "pred": "S3:MACRO_ARROW_R | R4C3 ZS:PATH>AUTH"
+      },
+      {
+        "gt": "S3:MACRO_X | R2C5 LG:SSRF>JEXL",
+        "pred": "S3:MACRO_ARROW_R | R2C5 ZS:PATH>AUTH"
+      },
+      {
+        "gt": "S3:MACRO_X | R3C4 UK:CMDI>SIGM",
+        "pred": "S3:MACRO_ARROW_R | R3C4 ZS:PATH>AUTH"
+      },
+      {
+        "gt": "S3:MACRO_X | R4C0 FW:KEYL>JEXL",
+        "pred": "S3:MACRO_ARROW_R | R4C0 ZS:PATH>AUTH"
+      },
+      {
+        "gt": "S3:MACRO_X | R0C5 FW:DESR>DOSL",
+        "pred": "S3:MACRO_ARROW_R | R0C5 ZS:PATH>AUTH"
+      }
+    ]
+  },
+  "e2e_unseen_halfrow_multitile": {
+    "n_halfrows": 40,
+    "n_tiles": 160,
+    "scale3_macro_pct": 30.0,
+    "scale2_shape12_pct": 5.62,
+    "scale2_gutter4_pct": 31.25,
+    "scale2_op48_pct": 1.88,
+    "scale1_col_a_pct": 5.62,
+    "scale1_col_b_pct": 6.88,
+    "tile_exact_pct": 0.0,
+    "full_halfrow_plus_s3_exact_pct": 0.0,
+    "samples": [
+      {
+        "gt": "S3:MACRO_X | SK:PRIV>DESR | PS:SSRF>PRIV | JS:DOSL>SIGM | FS:DOSL>SIGM",
+        "pred": "S3:MACRO_ARROW_R | ZS:AUTH>RACE | XS:PATH>AUTH | XS:CMDI>KEYL | XS:SSRF>PATH"
+      },
+      {
+        "gt": "S3:MACRO_X | NG:TENT>SQLI | LG:SSRF>JEXL | FW:SQLI>TENT | ZW:JEXL>DOSL",
+        "pred": "S3:MACRO_ARROW_R | ZS:PATH>AUTH | XS:PATH>AUTH | XS:CMDI>KEYL | XS:SSRF>PATH"
+      },
+      {
+        "gt": "S3:MACRO_X | XW:SQLI>AUTH | ZW:KEYL>DESR | DK:SQLI>MATH | XW:LEAK>CMDI",
+        "pred": "S3:MACRO_ARROW_R | ZS:KEYL>PATH | XS:PATH>AUTH | XS:CMDI>KEYL | XS:OOBW>CMDI"
+      },
+      {
+        "gt": "S3:MACRO_X | TW:OOBW>PATH | NW:JEXL>RACE | US:LEAK>CMDI | CG:PATH>OOBW",
+        "pred": "S3:MACRO_ARROW_R | ZS:PATH>AUTH | XS:PATH>AUTH | XS:CMDI>KEYL | XS:SSRF>PATH"
+      }
+    ]
+  },
+  "e2e_unseen_jpeg50": {
+    "n_canvases": 10,
+    "n_queries": 80,
+    "scale3_macro_pct": 20.0,
+    "scale2_shape12_pct": 5.0,
+    "scale2_gutter4_pct": 20.0,
+    "scale2_op48_pct": 1.25,
+    "scale1_col_a_pct": 2.5,
+    "scale1_col_b_pct": 3.75,
+    "scale1_pair_pct": 0.0,
+    "tile_exact_pct": 0.0,
+    "all3_simultaneous_exact_pct": 0.0,
+    "per_shape12_pct": {
+      "F": 0.0,
+      "P": 0.0,
+      "X": 0.0,
+      "N": 0.0,
+      "T": 0.0,
+      "U": 0.0,
+      "L": 11.1,
+      "J": 0.0,
+      "D": 0.0,
+      "C": 0.0,
+      "Z": 60.0,
+      "S": 0.0
+    },
+    "per_macro10_pct": {
+      "MACRO_X": 0.0,
+      "MACRO_RING": 100.0,
+      "MACRO_ARROW_R": 0.0,
+      "MACRO_HUB_CORE": 0.0,
+      "MACRO_SPLIT_V": 0.0,
+      "MACRO_SPLIT_H": 100.0,
+      "MACRO_LADDER": 0.0,
+      "MACRO_SWARM": 0.0,
+      "MACRO_CROSS": 0.0,
+      "MACRO_DIAMOND": 0.0
+    },
+    "samples": [
+      {
+        "gt": "S3:MACRO_X | R5C2 DK:SQLI>MATH",
+        "pred": "S3:MACRO_ARROW_R | R5C2 ZS:CMDI>AUTH"
+      },
+      {
+        "gt": "S3:MACRO_X | R2C2 UK:KEYL>DESR",
+        "pred": "S3:MACRO_ARROW_R | R2C2 ZS:PATH>AUTH"
+      },
+      {
+        "gt": "S3:MACRO_X | R4C3 FK:SIGM>CMDI",
+        "pred": "S3:MACRO_ARROW_R | R4C3 ZS:CMDI>AUTH"
+      },
+      {
+        "gt": "S3:MACRO_X | R7C0 SG:SIGM>DESR",
+        "pred": "S3:MACRO_ARROW_R | R7C0 ZS:PATH>AUTH"
+      },
+      {
+        "gt": "S3:MACRO_X | R3C2 US:JEXL>RACE",
+        "pred": "S3:MACRO_ARROW_R | R3C2 ZS:PATH>AUTH"
+      },
+      {
+        "gt": "S3:MACRO_X | R3C0 DS:CMDI>LEAK",
+        "pred": "S3:MACRO_ARROW_R | R3C0 ZS:PATH>AUTH"
+      }
+    ]
+  },
+  "k64_scale123_probe": {
+    "palette_stats": {
+      "n_concepts": 64,
+      "n_gutters": 4,
+      "n_total_colors": 68,
+      "unique_clauses_per_tile": 64512,
+      "bits_per_vision_token": 15.98,
+      "min_concept_concept_de": 23.33,
+      "min_concept_gutter_de": 26.73,
+      "min_all68_de": 23.33
+    },
+    "clauses_per_vtok": 193536,
+    "bits_per_vtok": 17.56,
+    "stage1_aux": {
+      "n_canvases": 10,
+      "n_tiles": 640,
+      "aux_scale3_macro_pct": 50.0,
+      "aux_scale2_shape12_pct": 98.91,
+      "aux_scale2_gutter4_pct": 99.38,
+      "aux_scale2_op48_pct": 98.28,
+      "aux_scale1_col_a_pct": 68.44,
+      "aux_scale1_col_b_pct": 60.16,
+      "aux_tile_exact_pct": 40.94,
+      "aux_all3_simultaneous_pct": 19.06
+    },
+    "color_foundation_68": {
+      "n_colors": 68,
+      "proto_clean_pct": 99.22,
+      "proto_jitter6_pct": 98.83,
+      "proto_jpeg50_pct": 98.83
+    },
+    "wall_s": 58.4
+  },
+  "stage2_v2_wall_s": 236.3,
+  "stage2_v2_timestamp": "2026-12-16T02:21:20-0500",
+  "stage2_v2_recipe": {
+    "phase2a": "2 ep frozen connector (lr=0) + LM lr=3.5e-4 (wd=0.05) macro-first + row-first",
+    "phase2b": "6 ep unfrozen connector (lr=6e-4) + LM lr=2.2e-4 (wd=0.05) anti-bigram mix",
+    "train_canvases": 280,
+    "batch_size": 48,
+    "history": [
+      {
+        "phase": "2A",
+        "epoch": 1,
+        "avg_loss": 1.266,
+        "elapsed_s": 70.8
+      },
+      {
+        "phase": "2A",
+        "epoch": 2,
+        "avg_loss": 0.5448,
+        "elapsed_s": 120.9
+      },
+      {
+        "phase": "2B",
+        "epoch": 3,
+        "avg_loss": 0.4845,
+        "elapsed_s": 175.3
+      },
+      {
+        "phase": "2B",
+        "epoch": 4,
+        "avg_loss": 0.408,
+        "elapsed_s": 229.7
+      }
+    ]
+  },
+  "e2e_unseen_joint_160_v1_3ep": {
+    "n_canvases": 20,
+    "n_queries": 160,
+    "scale3_macro_pct": 28.75,
+    "scale2_shape12_pct": 6.88,
+    "scale2_gutter4_pct": 24.38,
+    "scale2_op48_pct": 1.88,
+    "scale1_col_a_pct": 8.12,
+    "scale1_col_b_pct": 5.62,
+    "scale1_pair_pct": 0.0,
+    "tile_exact_pct": 0.0,
+    "all3_simultaneous_exact_pct": 0.0,
+    "per_shape12_pct": {
+      "F": 0.0,
+      "P": 0.0,
+      "X": 0.0,
+      "N": 0.0,
+      "T": 0.0,
+      "U": 0.0,
+      "L": 0.0,
+      "J": 0.0,
+      "D": 0.0,
+      "C": 0.0,
+      "Z": 100.0,
+      "S": 0.0
+    },
+    "per_macro10_pct": {
+      "MACRO_X": 0.0,
+      "MACRO_RING": 0.0,
+      "MACRO_ARROW_R": 0.0,
+      "MACRO_HUB_CORE": 0.0,
+      "MACRO_SPLIT_V": 0.0,
+      "MACRO_SPLIT_H": 100.0,
+      "MACRO_LADDER": 50.0,
+      "MACRO_SWARM": 87.5,
+      "MACRO_CROSS": 50.0,
+      "MACRO_DIAMOND": 0.0
+    },
+    "samples": [
+      {
+        "gt": "S3:MACRO_X | R2C2 UK:KEYL>DESR",
+        "pred": "S3:MACRO_HUB_CORE | R2C2 ZS:TENT>RACE"
+      },
+      {
+        "gt": "S3:MACRO_X | R4C3 FK:SIGM>CMDI",
+        "pred": "S3:MACRO_HUB_CORE | R4C3 ZS:CMDI>RACE"
+      },
+      {
+        "gt": "S3:MACRO_X | R2C5 LG:SSRF>JEXL",
+        "pred": "S3:MACRO_HUB_CORE | R2C5 ZS:TENT>RACE"
+      },
+      {
+        "gt": "S3:MACRO_X | R3C4 UK:CMDI>SIGM",
+        "pred": "S3:MACRO_HUB_CORE | R3C4 ZS:TENT>CMDI"
+      },
+      {
+        "gt": "S3:MACRO_X | R4C0 FW:KEYL>JEXL",
+        "pred": "S3:MACRO_HUB_CORE | R4C0 ZS:TENT>CMDI"
+      },
+      {
+        "gt": "S3:MACRO_X | R0C5 FW:DESR>DOSL",
+        "pred": "S3:MACRO_HUB_CORE | R0C5 ZS:TENT>CMDI"
+      }
+    ]
+  },
+  "e2e_unseen_halfrow_v1_3ep": {
+    "n_halfrows": 40,
+    "n_tiles": 160,
+    "scale3_macro_pct": 30.0,
+    "scale2_shape12_pct": 11.88,
+    "scale2_gutter4_pct": 28.75,
+    "scale2_op48_pct": 5.0,
+    "scale1_col_a_pct": 6.88,
+    "scale1_col_b_pct": 13.12,
+    "tile_exact_pct": 0.0,
+    "full_halfrow_plus_s3_exact_pct": 0.0,
+    "samples": [
+      {
+        "gt": "S3:MACRO_X | SK:PRIV>DESR | PS:SSRF>PRIV | JS:DOSL>SIGM | FS:DOSL>SIGM",
+        "pred": "S3:MACRO_HUB_CORE | ZS:AUTH>LEAK | ZS:AUTH>JEXL | ZS:AUTH>JEXL | ZS:AUTH>JEXL"
+      },
+      {
+        "gt": "S3:MACRO_X | NG:TENT>SQLI | LG:SSRF>JEXL | FW:SQLI>TENT | ZW:JEXL>DOSL",
+        "pred": "S3:MACRO_HUB_CORE | ZS:AUTH>LEAK | ZS:AUTH>JEXL | ZS:AUTH>JEXL | ZS:AUTH>JEXL"
+      },
+      {
+        "gt": "S3:MACRO_X | XW:SQLI>AUTH | ZW:KEYL>DESR | DK:SQLI>MATH | XW:LEAK>CMDI",
+        "pred": "S3:MACRO_HUB_CORE | ZS:AUTH>LEAK | ZS:AUTH>JEXL | ZS:AUTH>JEXL | ZS:AUTH>JEXL"
+      },
+      {
+        "gt": "S3:MACRO_X | TW:OOBW>PATH | NW:JEXL>RACE | US:LEAK>CMDI | CG:PATH>OOBW",
+        "pred": "S3:MACRO_HUB_CORE | ZS:AUTH>LEAK | ZS:AUTH>JEXL | ZS:AUTH>JEXL | ZS:AUTH>JEXL"
+      }
+    ]
+  },
+  "e2e_unseen_macro_only_20": {
+    "n_canvases": 20,
+    "scale3_macro_only_pct": 10.0
+  }
+}

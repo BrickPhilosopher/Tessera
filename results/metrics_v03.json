@@ -1,0 +1,377 @@
+{
+  "version": "v0.3",
+  "model_id": "HuggingFaceTB/SmolVLM-256M-Instruct",
+  "device": "AMD Radeon 8060S",
+  "total_wall_s": 1177.0,
+  "stage1_wall_s": 481.2,
+  "stage2_wall_s": 635.7,
+  "trainable_params_m": 256.48,
+  "trainable_pct": 100.0,
+  "native_alignment": {
+    "do_resize": false,
+    "do_pad": false,
+    "canvas_px": 512,
+    "tile_px": 128,
+    "cell_px": 16,
+    "vision_tokens_per_tile": 4,
+    "vision_tokens_per_4x4": 64,
+    "default_lanczos_max_abs_error": 0.3828,
+    "native_max_abs_error": 0.0
+  },
+  "codebook": {
+    "n_concepts": 16,
+    "n_gutters": 4,
+    "n_total_colors": 20,
+    "n_patterns": 4,
+    "n_operators": 16,
+    "unique_clauses_per_tile": 3840,
+    "palette_stats": {
+      "min_concept_concept_de": 42.96,
+      "min_concept_gutter_de": 45.9,
+      "min_gutter_gutter_de": 43.14,
+      "min_all20_de": 42.96
+    },
+    "gutters": {
+      "K": {
+        "name": "BLACK",
+        "tag": "CRIT",
+        "hex": "#000000"
+      },
+      "W": {
+        "name": "WHITE",
+        "tag": "GUARD",
+        "hex": "#FFFFFF"
+      },
+      "S": {
+        "name": "SILVER",
+        "tag": "LATN",
+        "hex": "#848A94"
+      },
+      "G": {
+        "name": "GOLD",
+        "tag": "CHAIN",
+        "hex": "#F5C400"
+      }
+    }
+  },
+  "split": {
+    "train_ordered_pairs": 180,
+    "unseen_test_ordered_pairs": 60,
+    "zero_overlap": true
+  },
+  "compression": {
+    "vision_tokens_per_4x4": 64,
+    "tiles_per_4x4": 16,
+    "operators_per_tile": 16,
+    "unique_clauses_per_tile": 3840,
+    "bits_per_tile": 12,
+    "preset_sentences_per_4x4": 32,
+    "raw_english_tokens": 862.7,
+    "ec1_tokens": 838.2,
+    "compact_wire_tokens": 218.9,
+    "vs_english_x": 13.48,
+    "vs_ec1_x": 13.1,
+    "vs_wire_x": 3.42
+  },
+  "color_foundation_k20": {
+    "before_frozen": {
+      "n_colors": 20,
+      "proto_clean_pct": 15.62,
+      "proto_jitter6_pct": 15.04,
+      "proto_jpeg50_pct": 14.84
+    },
+    "after_stage1": {
+      "n_colors": 20,
+      "proto_clean_pct": 100.0,
+      "proto_jitter6_pct": 100.0,
+      "proto_jpeg50_pct": 100.0
+    },
+    "after_stage2": {
+      "n_colors": 20,
+      "proto_clean_pct": 100.0,
+      "proto_jitter6_pct": 100.0,
+      "proto_jpeg50_pct": 100.0
+    },
+    "stage1_aux_unseen_4x4": {
+      "n_tiles": 192,
+      "aux_unseen_exact_pct": 95.31,
+      "aux_unseen_pat_pct": 100.0,
+      "aux_unseen_gut_pct": 100.0,
+      "aux_unseen_col_a_pct": 100.0,
+      "aux_unseen_col_b_pct": 95.31,
+      "aux_unseen_col_pct": 97.66,
+      "col_b_by_pat": {
+        "X": 94.7,
+        "F": 97.7,
+        "N": 93.3,
+        "P": 95.7
+      }
+    }
+  },
+  "unseen_eval": {
+    "single_exact": 95.83,
+    "single_pat": 95.83,
+    "single_gut": 100.0,
+    "single_op16": 95.83,
+    "single_col_a": 100.0,
+    "single_col_b": 100.0,
+    "single_col": 100.0,
+    "grid_tile_exact": 98.96,
+    "grid_row_exact": 95.83,
+    "grid_full_graph_exact": 83.33,
+    "grid_pat": 100.0,
+    "grid_gut": 100.0,
+    "grid_op16": 100.0,
+    "grid_col_a": 100.0,
+    "grid_col_b": 98.96,
+    "grid_col": 99.48,
+    "grid_qa_exact": 56.67,
+    "grid_qa_detail": {
+      "n": 60,
+      "overall_exact_pct": 56.67,
+      "coord_decode_pct": 100.0,
+      "find_pattern_pct": 50.0,
+      "find_gutter_pct": 58.33,
+      "find_concept_pct": 8.33,
+      "find_op16_pct": 66.67,
+      "find_pattern_f1": 85.06,
+      "find_gutter_f1": 86.41,
+      "find_concept_f1": 8.33,
+      "find_op16_f1": 86.11
+    }
+  },
+  "bleed_sweep": [
+    {
+      "label": "Native 512px (do_resize=False)",
+      "exact_pct": 100.0,
+      "full_graph_pct": 100.0,
+      "pattern_pct": 100.0,
+      "gutter_pct": 100.0,
+      "op16_pct": 100.0,
+      "color_pct": 100.0
+    },
+    {
+      "label": "Default Lanczos (do_resize=True)",
+      "exact_pct": 100.0,
+      "full_graph_pct": 100.0,
+      "pattern_pct": 100.0,
+      "gutter_pct": 100.0,
+      "op16_pct": 100.0,
+      "color_pct": 100.0
+    },
+    {
+      "label": "Native 512px + JPEG Q50",
+      "exact_pct": 100.0,
+      "full_graph_pct": 100.0,
+      "pattern_pct": 100.0,
+      "gutter_pct": 100.0,
+      "op16_pct": 100.0,
+      "color_pct": 100.0
+    },
+    {
+      "label": "8px cell (256px bilinear)",
+      "exact_pct": 100.0,
+      "full_graph_pct": 100.0,
+      "pattern_pct": 100.0,
+      "gutter_pct": 100.0,
+      "op16_pct": 100.0,
+      "color_pct": 100.0
+    },
+    {
+      "label": "4px cell (128px bilinear)",
+      "exact_pct": 100.0,
+      "full_graph_pct": 100.0,
+      "pattern_pct": 100.0,
+      "gutter_pct": 100.0,
+      "op16_pct": 100.0,
+      "color_pct": 100.0
+    },
+    {
+      "label": "2px cell (64px bilinear)",
+      "exact_pct": 98.44,
+      "full_graph_pct": 75.0,
+      "pattern_pct": 100.0,
+      "gutter_pct": 100.0,
+      "op16_pct": 100.0,
+      "color_pct": 99.22
+    }
+  ],
+  "loss_history": [
+    {
+      "epoch": 1,
+      "step": 123,
+      "loss": 0.8242,
+      "avg_loss": 1.6649
+    },
+    {
+      "epoch": 2,
+      "step": 246,
+      "loss": 0.2812,
+      "avg_loss": 0.5924,
+      "mid_tile_exact": 18.75,
+      "mid_col_a": 64.06,
+      "mid_col_b": 28.12,
+      "mid_full_graph": 0.0
+    },
+    {
+      "epoch": 3,
+      "step": 369,
+      "loss": 0.1426,
+      "avg_loss": 0.2353,
+      "mid_tile_exact": 92.19,
+      "mid_col_a": 98.44,
+      "mid_col_b": 93.75,
+      "mid_full_graph": 25.0
+    },
+    {
+      "epoch": 4,
+      "step": 492,
+      "loss": 0.1328,
+      "avg_loss": 0.0829,
+      "mid_tile_exact": 96.88,
+      "mid_col_a": 98.44,
+      "mid_col_b": 98.44,
+      "mid_full_graph": 50.0
+    },
+    {
+      "epoch": 5,
+      "step": 615,
+      "loss": 0.0303,
+      "avg_loss": 0.0478,
+      "mid_tile_exact": 98.44,
+      "mid_col_a": 100.0,
+      "mid_col_b": 98.44,
+      "mid_full_graph": 75.0
+    },
+    {
+      "epoch": 6,
+      "step": 738,
+      "loss": 0.0146,
+      "avg_loss": 0.0283,
+      "mid_tile_exact": 100.0,
+      "mid_col_a": 100.0,
+      "mid_col_b": 100.0,
+      "mid_full_graph": 100.0
+    }
+  ],
+  "sample_unseen_grid_tiles": [
+    {
+      "pattern": "N",
+      "gutter": "K",
+      "a": 6,
+      "b": 12,
+      "wire": "NK:OOBW>DESR"
+    },
+    {
+      "pattern": "N",
+      "gutter": "S",
+      "a": 2,
+      "b": 9,
+      "wire": "NS:SQLI>SSRF"
+    },
+    {
+      "pattern": "X",
+      "gutter": "G",
+      "a": 3,
+      "b": 10,
+      "wire": "XG:PRIV>LEAK"
+    },
+    {
+      "pattern": "X",
+      "gutter": "G",
+      "a": 13,
+      "b": 2,
+      "wire": "XG:MATH>SQLI"
+    },
+    {
+      "pattern": "F",
+      "gutter": "S",
+      "a": 3,
+      "b": 9,
+      "wire": "FS:PRIV>SSRF"
+    },
+    {
+      "pattern": "N",
+      "gutter": "S",
+      "a": 12,
+      "b": 6,
+      "wire": "NS:DESR>OOBW"
+    },
+    {
+      "pattern": "X",
+      "gutter": "G",
+      "a": 15,
+      "b": 2,
+      "wire": "XG:KEYL>SQLI"
+    },
+    {
+      "pattern": "X",
+      "gutter": "S",
+      "a": 0,
+      "b": 1,
+      "wire": "XS:AUTH>SIGM"
+    },
+    {
+      "pattern": "N",
+      "gutter": "S",
+      "a": 12,
+      "b": 6,
+      "wire": "NS:DESR>OOBW"
+    },
+    {
+      "pattern": "F",
+      "gutter": "W",
+      "a": 4,
+      "b": 14,
+      "wire": "FW:JEXL>DOSL"
+    },
+    {
+      "pattern": "X",
+      "gutter": "G",
+      "a": 12,
+      "b": 1,
+      "wire": "XG:DESR>SIGM"
+    },
+    {
+      "pattern": "X",
+      "gutter": "G",
+      "a": 6,
+      "b": 12,
+      "wire": "XG:OOBW>DESR"
+    },
+    {
+      "pattern": "N",
+      "gutter": "K",
+      "a": 14,
+      "b": 4,
+      "wire": "NK:DOSL>JEXL"
+    },
+    {
+      "pattern": "P",
+      "gutter": "G",
+      "a": 6,
+      "b": 12,
+      "wire": "PG:OOBW>DESR"
+    },
+    {
+      "pattern": "P",
+      "gutter": "S",
+      "a": 12,
+      "b": 1,
+      "wire": "PS:DESR>SIGM"
+    },
+    {
+      "pattern": "P",
+      "gutter": "S",
+      "a": 0,
+      "b": 13,
+      "wire": "PS:AUTH>MATH"
+    }
+  ],
+  "sample_unseen_grid_preds": [
+    "NK:OOBW>DESR | NS:SQLI>SSRF | XG:PRIV>LEAK | XG:MATH>SQLI",
+    "FS:PRIV>SSRF | NS:DESR>OOBW | XG:KEYL>SQLI | XS:AUTH>SIGM",
+    "NS:DESR>OOBW | FW:JEXL>DOSL | XG:DESR>SIGM | XG:OOBW>DESR",
+    "NK:DOSL>JEXL | PG:OOBW>DESR | PS:DESR>SIGM | PS:AUTH>MATH"
+  ]
+}

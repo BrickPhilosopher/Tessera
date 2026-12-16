@@ -1,0 +1,123 @@
+{
+  "schema": "tessera-zoom-pyramid-and-bus-v1",
+  "date": "2026-12-16",
+  "vlm_model": "748B MoE VLM (BF16 Tessera Vision Projector)",
+  "auto_sizing_tiers": [
+    {"tier": "4x4", "max_functions": 16, "frames": 1, "vision_tokens": "66-154"},
+    {"tier": "8x8", "max_functions": 64, "frames": 1, "vision_tokens": 154},
+    {"tier": "16x16", "max_functions": 256, "frames": 4, "vision_tokens": 616},
+    {"tier": "32x32", "max_functions": 1024, "frames": 16, "vision_tokens": 2464},
+    {"tier": "128x128_pyramid", "max_functions": 16384, "frames": "1 overview + selective K drilldown", "vision_tokens": "308-616"}
+  ],
+  "zoom_pyramid_128x128_live_monorepos": [
+    {
+      "repo": "kubernetes/apiserver",
+      "functions_covered": 6170,
+      "subsystems": 40,
+      "raw_tokens": 962812,
+      "level1_wall_ms": 2488.3,
+      "level1_vtok": 154,
+      "level1_recall_pct": 100.0,
+      "level1_precision_pct": 100.0,
+      "level1_hits": "6/6",
+      "level2_frames": 3,
+      "level2_wall_ms": 5576.7,
+      "level2_vtok": 462,
+      "level2_recall_pct": 100.0,
+      "level2_precision_pct": 90.0,
+      "total_vlm_wall_s": 8.06,
+      "total_pyramid_vtok": 616,
+      "effective_compression_x": 1563.0,
+      "flat_equivalent_frames": 97,
+      "flat_equivalent_vtok": 14938,
+      "flat_est_wall_s": 195.6,
+      "frame_reduction_vs_flat_x": 24.2
+    },
+    {
+      "repo": "dapr/dapr",
+      "functions_covered": 11217,
+      "subsystems": 48,
+      "raw_tokens": 1478876,
+      "level1_wall_ms": 1959.8,
+      "level1_vtok": 154,
+      "level1_recall_pct": 100.0,
+      "level1_precision_pct": 100.0,
+      "level1_hits": "4/4",
+      "level2_frames": 3,
+      "level2_wall_ms": 5575.1,
+      "level2_vtok": 462,
+      "level2_recall_pct": 88.9,
+      "level2_precision_pct": 80.0,
+      "total_vlm_wall_s": 7.53,
+      "total_pyramid_vtok": 616,
+      "effective_compression_x": 2400.8,
+      "flat_equivalent_frames": 176,
+      "flat_equivalent_vtok": 27104,
+      "flat_est_wall_s": 331.5,
+      "frame_reduction_vs_flat_x": 44.0
+    },
+    {
+      "repo": "vitessio/vitess",
+      "functions_covered": 15902,
+      "subsystems": 64,
+      "raw_tokens": 4990314,
+      "level1_wall_ms": 1361.0,
+      "level1_vtok": 154,
+      "level1_recall_pct": 100.0,
+      "level1_precision_pct": 100.0,
+      "level1_hits": "1/1",
+      "level2_frames": 1,
+      "level2_wall_ms": 2563.0,
+      "level2_vtok": 154,
+      "level2_recall_pct": 83.3,
+      "level2_precision_pct": 71.4,
+      "total_vlm_wall_s": 3.92,
+      "total_pyramid_vtok": 308,
+      "effective_compression_x": 16202.3,
+      "flat_equivalent_frames": 249,
+      "flat_equivalent_vtok": 38346,
+      "flat_est_wall_s": 488.5,
+      "frame_reduction_vs_flat_x": 124.5
+    }
+  ],
+  "zoom_pyramid_aggregate": {
+    "repos_tested": 3,
+    "total_functions_covered": 33289,
+    "total_raw_tokens": 7432002,
+    "level1_recall_pct": 100.0,
+    "level1_precision_pct": 100.0,
+    "level2_recall_pct_avg": 90.7,
+    "wall_s_range": [3.92, 8.06],
+    "effective_compression_x_range": [1563.0, 16202.3],
+    "frame_reduction_x_range": [24.2, 124.5]
+  },
+  "inter_agent_tessera_bus": {
+    "short_ping_threshold_tokens": 80,
+    "auto_compress_threshold_tokens": 150,
+    "short_ping_kept_compact_text": true,
+    "medium_handoff": {
+      "raw_tokens": 3717,
+      "vision_tokens": 154,
+      "header_tokens": 51,
+      "vision_compression_x": 24.14,
+      "png_bytes": 11338,
+      "encode_ms": 96.6,
+      "lossless_roundtrip_pct": 100.0,
+      "live_vlm_wall_ms": 2561.4,
+      "live_vlm_critical_k_recall_pct": 100.0
+    },
+    "large_dossier_handoff": {
+      "raw_tokens": 17612,
+      "vision_tokens": 154,
+      "vision_compression_x": 114.36,
+      "png_bytes": 14887,
+      "encode_ms": 95.4,
+      "lossless_roundtrip_pct": 100.0
+    },
+    "human_boundary_plain_english_guarantee": {
+      "raw_header_or_opcode_leaks": 0,
+      "deterministic_plain_english_match_pct": 100.0,
+      "explicit_human_tessera_send_rejected": true
+    }
+  }
+}

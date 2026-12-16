@@ -1,0 +1,140 @@
+{
+  "schema": "tessera-ax-computer-use-public-v1",
+  "apps_tested": 12,
+  "avg_ax_elements": 238.8,
+  "avg_raw_total_tokens": 8995.9,
+  "tessera_vtok": 66,
+  "avg_tessera_total_tokens": 418.4,
+  "avg_compression_vision_only_x": 136.3,
+  "avg_compression_total_x": 21.57,
+  "pixel_tile_exact_pct": 100.0,
+  "pure_pixel_bbox_hit_pct": 75.66,
+  "pure_pixel_role_snap_pct": 83.06,
+  "tile_indexed_hit_pct": 100.0,
+  "gaze_recovery_pct": 100.0,
+  "rule_pointer_recovery_pct": 100.0,
+  "sensitive_guard_k_recall_pct": 100.0,
+  "avg_png_bytes": 1973.9,
+  "per_app": [
+    {
+      "app": "Safari",
+      "ax_count": 180,
+      "raw_total_tokens": 7243,
+      "tessera_vtok": 66,
+      "compression_vision_only_x": 109.74,
+      "compression_total_x": 17.16,
+      "tile_indexed_hit_pct": 100.0,
+      "png_bytes": 1969
+    },
+    {
+      "app": "Xcode",
+      "ax_count": 360,
+      "raw_total_tokens": 12611,
+      "tessera_vtok": 66,
+      "compression_vision_only_x": 191.08,
+      "compression_total_x": 30.99,
+      "tile_indexed_hit_pct": 100.0,
+      "png_bytes": 1994
+    },
+    {
+      "app": "Finder",
+      "ax_count": 160,
+      "raw_total_tokens": 6630,
+      "tessera_vtok": 66,
+      "compression_vision_only_x": 100.45,
+      "compression_total_x": 15.67,
+      "tile_indexed_hit_pct": 100.0,
+      "png_bytes": 2025
+    },
+    {
+      "app": "Mail",
+      "ax_count": 240,
+      "raw_total_tokens": 9027,
+      "tessera_vtok": 66,
+      "compression_vision_only_x": 136.77,
+      "compression_total_x": 21.75,
+      "tile_indexed_hit_pct": 100.0,
+      "png_bytes": 1962
+    },
+    {
+      "app": "Blender",
+      "ax_count": 380,
+      "raw_total_tokens": 13206,
+      "tessera_vtok": 66,
+      "compression_vision_only_x": 200.09,
+      "compression_total_x": 32.21,
+      "tile_indexed_hit_pct": 100.0,
+      "png_bytes": 2100
+    },
+    {
+      "app": "Terminal",
+      "ax_count": 155,
+      "raw_total_tokens": 6458,
+      "tessera_vtok": 66,
+      "compression_vision_only_x": 97.85,
+      "compression_total_x": 15.23,
+      "tile_indexed_hit_pct": 100.0,
+      "png_bytes": 1981
+    },
+    {
+      "app": "SystemSettings",
+      "ax_count": 220,
+      "raw_total_tokens": 8496,
+      "tessera_vtok": 66,
+      "compression_vision_only_x": 128.73,
+      "compression_total_x": 20.28,
+      "tile_indexed_hit_pct": 100.0,
+      "png_bytes": 1931
+    },
+    {
+      "app": "Notes",
+      "ax_count": 190,
+      "raw_total_tokens": 7541,
+      "tessera_vtok": 66,
+      "compression_vision_only_x": 114.26,
+      "compression_total_x": 18.0,
+      "tile_indexed_hit_pct": 100.0,
+      "png_bytes": 1989
+    },
+    {
+      "app": "Calendar",
+      "ax_count": 210,
+      "raw_total_tokens": 8153,
+      "tessera_vtok": 66,
+      "compression_vision_only_x": 123.53,
+      "compression_total_x": 19.18,
+      "tile_indexed_hit_pct": 100.0,
+      "png_bytes": 2031
+    },
+    {
+      "app": "Preview",
+      "ax_count": 170,
+      "raw_total_tokens": 6960,
+      "tessera_vtok": 66,
+      "compression_vision_only_x": 105.45,
+      "compression_total_x": 16.3,
+      "tile_indexed_hit_pct": 100.0,
+      "png_bytes": 1877
+    },
+    {
+      "app": "Code",
+      "ax_count": 340,
+      "raw_total_tokens": 11988,
+      "tessera_vtok": 66,
+      "compression_vision_only_x": 181.64,
+      "compression_total_x": 28.68,
+      "tile_indexed_hit_pct": 100.0,
+      "png_bytes": 1900
+    },
+    {
+      "app": "Music",
+      "ax_count": 260,
+      "raw_total_tokens": 9638,
+      "tessera_vtok": 66,
+      "compression_vision_only_x": 146.03,
+      "compression_total_x": 23.39,
+      "tile_indexed_hit_pct": 100.0,
+      "png_bytes": 1928
+    }
+  ]
+}

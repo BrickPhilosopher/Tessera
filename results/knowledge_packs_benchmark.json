@@ -1,0 +1,180 @@
+{
+  "schema": "tessera-knowledge-packs-public-v1",
+  "model_class": "748B MoE VLM (Native Tessera BF16 Vision Projector)",
+  "zero_rag_verified": true,
+  "zero_vector_db_verified": true,
+  "suites": {
+    "owasp_cwe_top50": {
+      "pack_file": "owasp-cwe-top50-pack.png",
+      "png_kb": 17.09,
+      "score": "10/10",
+      "accuracy_pct": 100.0,
+      "avg_prompt_ms": 302.42,
+      "avg_inference_ms": 1389.62,
+      "min_inference_ms": 898.69,
+      "max_inference_ms": 1723.29,
+      "avg_cache_hit_pct": 99.5,
+      "cold_drop_prompt_tokens": 6792,
+      "cold_drop_prompt_ms": 5609.61,
+      "runs": [
+        {
+          "q_idx": 1,
+          "question": "In Master Chain 1 (R7C4), trace the multi-hop path from signature verification bypass through privilege escalation to RCE, naming the exact CWEs and coordinates.",
+          "pass": true,
+          "prompt_ms": 325.27,
+          "inference_ms": 1723.29,
+          "cache_hit_pct": 99.4,
+          "answer": "R2C0(CWE-347)\u2192R1C4(CWE-287)\u2192R1C7(CWE-269)\u2192R0C4(CWE-917)\u2192R0C0(CWE-78). Fix: fail-closed auth, sandboxed expr, argv-only exec."
+        },
+        {
+          "q_idx": 2,
+          "question": "Which tile holds JEXL/Expression Language injection, what dangerous sink triggers it, and what is its exact mitigation?",
+          "pass": true,
+          "prompt_ms": 269.8,
+          "inference_ms": 1402.71,
+          "cache_hit_pct": 99.6,
+          "answer": "R0C4 (CWE-917): sink JexlPermissions.UNRESTRICTED / SpelExpressionParser on user expr; fix RESTRICTED sandbox permissions + allowlisted AST evaluator."
+        },
+        {
+          "q_idx": 3,
+          "question": "Trace Master Chain 2 starting from SSRF (R1C0): what cloud target does it hit, which CWE does it pivot through, and what two mitigations break the chain?",
+          "pass": true,
+          "prompt_ms": 317.78,
+          "inference_ms": 1620.18,
+          "cache_hit_pct": 99.4,
+          "answer": "R1C0 SSRF\u2192IMDS/cloud creds\u2192R1C5 CWE-863\u2192R0C5 CWE-502 RCE. Break via IMDSv2 + no pickle/JSON schema."
+        },
+        {
+          "q_idx": 4,
+          "question": "Compare CWE-59 symlink following (R1C3) and CWE-362 TOCTOU (R2C7): how do they chain to root privesc and what kernel syscall flag fixes it?",
+          "pass": true,
+          "prompt_ms": 335.72,
+          "inference_ms": 1353.85,
+          "cache_hit_pct": 99.3,
+          "answer": "R1C3(CWE-59)+R2C7(CWE-362)\u2192root file overwrite privesc; fix openat2(RESOLVE_NO_SYMLINKS)+fchown/fchmod on fd."
+        },
+        {
+          "q_idx": 5,
+          "question": "In Master Chain 3, how does HTTP Request Smuggling (R3C6) escalate to supply-chain compromise, naming the intermediate CWEs and final digest mitigation?",
+          "pass": true,
+          "prompt_ms": 316.33,
+          "inference_ms": 1568.68,
+          "cache_hit_pct": 99.4,
+          "answer": "R3C6(CWE-444)\u2192R0C7(CWE-79 XSS)\u2192R6C0(CWE-384 session hijack)\u2192R5C4(CWE-494); fix: Sigstore/cosign SHA-256 digest pinning."
+        },
+        {
+          "q_idx": 6,
+          "question": "Which CWE at R3C0 feeds heap corruption in R2C4 and R2C6, and what arithmetic safeguard prevents it?",
+          "pass": true,
+          "prompt_ms": 282.99,
+          "inference_ms": 1336.2,
+          "cache_hit_pct": 99.5,
+          "answer": "CWE-190 (R3C0) feeds R2C4 (CWE-787) and R2C6 (CWE-416); fix: checked_mul/safemath/u64 bounds before allocation."
+        },
+        {
+          "q_idx": 7,
+          "question": "Which OWASP Top 10 tile covers Broken Access Control, what rank is it, and name at least three mapped CWEs from its entry?",
+          "pass": true,
+          "prompt_ms": 294.81,
+          "inference_ms": 1385.32,
+          "cache_hit_pct": 99.5,
+          "answer": "R6C2 (OWASP-A01), rank #1; maps CWE-22, CWE-284, CWE-639, CWE-862, CWE-863, CWE-915."
+        },
+        {
+          "q_idx": 8,
+          "question": "What makes CWE-347 (R2C0) critical in signature checks and what concrete invariant fixes it?",
+          "pass": true,
+          "prompt_ms": 272.35,
+          "inference_ms": 1279.89,
+          "cache_hit_pct": 99.6,
+          "answer": "R2C0[XK] CWE-347: empty bitmap/malleable sig/0-length check returns valid=true. Fix: require non-empty threshold + canonical Ed25519/ECDSA verify."
+        },
+        {
+          "q_idx": 9,
+          "question": "How do CWE-22 Path Traversal (R1C1) and CWE-434 File Upload (R1C2) combine into code execution (R0C3), and what filesystem check stops R1C1?",
+          "pass": true,
+          "prompt_ms": 346.22,
+          "inference_ms": 1327.35,
+          "cache_hit_pct": 99.2,
+          "answer": "R1C1(CWE-22)+R1C2(CWE-434)->R0C3(CWE-94 RCE). Fix R1C1: os.path.realpath + prefix containment + O_NOFOLLOW."
+        },
+        {
+          "q_idx": 10,
+          "question": "Name all 5 zero-regression patch invariants listed in the Master Guard Hub at R7C7.",
+          "pass": true,
+          "prompt_ms": 262.94,
+          "inference_ms": 898.69,
+          "cache_hit_pct": 99.6,
+          "answer": "(1) Fail-closed PEP (2) Parameterized/AST-safe sinks (3) Verified crypto/digests (4) Bounds/realpath/O_NOFOLLOW (5) Atomic state"
+        }
+      ]
+    },
+    "k8s_linux_arch": {
+      "pack_file": "k8s-linux-architecture-pack.png",
+      "png_kb": 16.25,
+      "score": "5/5",
+      "accuracy_pct": 100.0,
+      "avg_prompt_ms": 333.81,
+      "avg_inference_ms": 1526.14,
+      "min_inference_ms": 1250.75,
+      "max_inference_ms": 1821.34,
+      "avg_cache_hit_pct": 99.2,
+      "cold_drop_prompt_tokens": 5722,
+      "cold_drop_prompt_ms": 4712.1,
+      "runs": [
+        {
+          "q_idx": 1,
+          "question": "In Master Chain 1 (R7C4), which three RBAC verbs/resources escalate directly to system:masters and why does etcd access (R0C3) equal full cluster takeover?",
+          "pass": true,
+          "prompt_ms": 354.13,
+          "inference_ms": 1416.37,
+          "cache_hit_pct": 99.2,
+          "answer": "R1C0 bind/escalate, R1C1 impersonate, R1C5 webhook mutate -> system:masters; R0C3 etcd holds all Secrets/RBAC, so root etcd = cluster-admin."
+        },
+        {
+          "q_idx": 2,
+          "question": "How does RBAC nodes/proxy (R1C4) bypass Kubernetes API audit/AuthZ, which kubelet port does it hit, and what flags lock down R2C0?",
+          "pass": true,
+          "prompt_ms": 326.17,
+          "inference_ms": 1250.75,
+          "cache_hit_pct": 99.2,
+          "answer": "R1C4 nodes/proxy forwards directly to kubelet :10250, bypassing API audit/AuthZ. Lock R2C0 with --anonymous-auth=false, --authorization-mode=Webhook, NodeRestriction."
+        },
+        {
+          "q_idx": 3,
+          "question": "Trace how CAP_DAC_READ_SEARCH (R5C1) escapes a mount namespace (R4C2) to read /etc/shadow, and which syscall filter tile blocks it?",
+          "pass": true,
+          "prompt_ms": 330.6,
+          "inference_ms": 1631.91,
+          "cache_hit_pct": 99.2,
+          "answer": "R5C1 CAP_DAC_READ_SEARCH + open_by_handle_at bypasses R4C2 MNT_NS_PIVOT to read host /etc/shadow; blocked by R6C0 SYS:SECCOMP_BPF."
+        },
+        {
+          "q_idx": 4,
+          "question": "Explain the multi-hop prerequisite chain linking allowPrivilegeEscalation:false (R3C3) to unprivileged seccomp (R6C0) and Landlock (R6C3).",
+          "pass": true,
+          "prompt_ms": 334.05,
+          "inference_ms": 1510.35,
+          "cache_hit_pct": 99.2,
+          "answer": "R3C3 allowPrivilegeEscalation:false sets PR_SET_NO_NEW_PRIVS (R5C7), prerequisite for unprivileged R6C0 seccomp BPF and R6C3 Landlock."
+        },
+        {
+          "q_idx": 5,
+          "question": "Which three kernel attack surfaces in Row 6 (R6C4-R6C6) enable ring-0 LPE and what exact sysctl/seccomp controls block them?",
+          "pass": true,
+          "prompt_ms": 324.12,
+          "inference_ms": 1821.34,
+          "cache_hit_pct": 99.3,
+          "answer": "R6C4 io_uring, R6C5 eBPF verifier, R6C6 userfaultfd. Block: seccomp io_uring_setup/enter/register; unprivileged_bpf_disabled=1 + CAP_BPF restrict; unprivileged_userfaultfd=0 + seccomp block."
+        }
+      ]
+    }
+  },
+  "overall_public": {
+    "score": "15/15",
+    "accuracy_pct": 100.0,
+    "avg_prompt_ms": 312.88,
+    "avg_inference_ms": 1435.13,
+    "avg_cache_hit_pct": 99.4
+  }
+}

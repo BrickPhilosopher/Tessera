@@ -1,0 +1,33 @@
+{
+  "benchmark": "tessera_keyed_projector_blind_on_unplug",
+  "key_source": "hardware_token_hmac_sim",
+  "cipher": "AES-256-GCM + HKDF-SHA256",
+  "encrypted_bundle_bytes": 1290,
+  "decrypt_to_ram_ms": 0.081,
+  "mlock_active": true,
+  "plaintext_disk_writes": 0,
+  "wrong_key_aead_rejected": true,
+  "nonzero_ram_bytes_after_unplug_wipe": 0,
+  "unseen_tiles_evaluated": 192,
+  "canvas_compression": "512x512 JPEG-Q50 (64 vision tokens)",
+  "regimes": {
+    "unlocked_valid_hardware_key": {
+      "tile_exact_pct": 100.0,
+      "op16_pct": 100.0,
+      "color_a_pct": 100.0,
+      "color_b_pct": 100.0
+    },
+    "locked_unplugged_zeroed_ram": {
+      "tile_exact_pct": 0.0,
+      "op16_pct": 5.73,
+      "color_a_pct": 11.98,
+      "color_b_pct": 4.17
+    },
+    "adversary_stock_unkeyed_codebook": {
+      "tile_exact_pct": 0.0,
+      "op16_pct": 0.0,
+      "color_a_pct": 7.81,
+      "color_b_pct": 5.73
+    }
+  }
+}

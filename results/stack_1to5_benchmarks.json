@@ -1,0 +1,58 @@
+{
+  "schema": "tessera-stack-1to5-public-v1",
+  "phase1_self_distilled_projector": {
+    "model_class": "748B MoE VLM (BF16 vision projector only, 0 LLM weight updates)",
+    "stock_4x4_cos": 0.4583,
+    "tessera_4x4_cos": 0.6824,
+    "unseen_4x4_pattern_acc_pct": 100.0,
+    "unseen_4x4_gutter_acc_pct": 100.0,
+    "unseen_8x8_gutter_acc_pct": 98.4,
+    "natural_image_cosine_anchor": 0.9492
+  },
+  "phase2_cow_kv_trunk": {
+    "trunk_prompt_compression_x": 6.97,
+    "tessera_prompt_tokens": 855,
+    "raw_baseline_prompt_tokens": 5963,
+    "warm_avg_cache_hit_pct": 96.7,
+    "warm_min_prompt_ms": 272.52,
+    "warm_avg_prompt_ms": 396.57,
+    "tessera_multi_query_accuracy_pct": 100.0,
+    "raw_multi_query_accuracy_pct": 60.0,
+    "effective_memory_range_tokens": "5.90M-11.80M"
+  },
+  "phase3_hierarchical_translator": {
+    "heavy_brain_output_compression_x": 10.8,
+    "heavy_brain_slot_time_speedup_x": 9.7,
+    "fast_35b_expanded_quality_pct": 91.7,
+    "raw_heavy_prose_quality_pct": 83.3
+  },
+  "phase4_zero_retrain_dictionaries": {
+    "domains": [
+      "DICT_SEC_V1",
+      "DICT_FINANCE_V1",
+      "DICT_LEGAL_V1",
+      "DICT_ROBOTICS_V1"
+    ],
+    "gradient_steps": 0,
+    "frozen_visual_primitive_exact_pct": 100.0,
+    "live_cross_domain_decode_pct": {
+      "DICT_SEC_V1": 37.5,
+      "DICT_FINANCE_V1": 75.0,
+      "DICT_LEGAL_V1": 68.8,
+      "DICT_ROBOTICS_V1": 43.8
+    }
+  },
+  "phase5_scale3_k256_multiframe": {
+    "k256_total_colors": 260,
+    "k256_min_pairwise_delta_e": 13.68,
+    "k256_clauses_per_tile": 1044480,
+    "k256_bits_per_tile": 19.99,
+    "k256_png_acc_pct": 100.0,
+    "k256_jpeg_q50_acc_pct": 100.0,
+    "scale3_noisy_recovery_pct": 100.0,
+    "scale3_compression_range_x": "354.3x-987.9x",
+    "multiframe_16x16_wall_s": 1.66,
+    "multiframe_32x32_wall_s": 7.85,
+    "multiframe_32x32_tokens": "56320 -> 3080 (18.3x)"
+  }
+}
