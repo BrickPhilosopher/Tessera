@@ -351,7 +351,9 @@
         "avg_loss": 0.408,
         "elapsed_s": 229.7
       }
-    ]
+    ],
+    "epochs_completed": 4,
+    "phase2b_note": "Planned 6 ep unfrozen connector; stopped early at epoch 4 (2 ep Phase 2A + 2 ep Phase 2B) matching history."
   },
   "e2e_unseen_joint_160_v1_3ep": {
     "n_canvases": 20,
